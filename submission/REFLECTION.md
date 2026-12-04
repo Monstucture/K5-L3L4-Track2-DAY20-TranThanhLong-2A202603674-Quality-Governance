@@ -2,6 +2,6 @@
 
 | Nội dung | Ghi nhận |
 |---|---|
-| Một quyết định kỹ thuật đã đổi sau phép kiểm. Ghi tên phép kiểm và thay đổi. | _(điền)_ |
-| Một giới hạn còn lại và tình huống ảnh hưởng đến kết quả. | _(điền)_ |
-| Mức dùng AI theo RULES, công cụ và phần đã dùng nếu có, cùng cách tự kiểm. | _(điền)_ |
+| Một quyết định kỹ thuật đã đổi sau phép kiểm. Ghi tên phép kiểm và thay đổi. | Sau khi chạy `tests/test_cp1_quality.py` (cả 13 ca lỗi `TypeError: unexpected keyword argument 'bad_count'`), đã bỏ trường `bad_count` khỏi `RuleResult(...)` trong `starter/quality.py` để khớp định nghĩa ở `lib/types.py`. Tương tự với `check CP4`, đã sửa `ColumnRef` thành 3 trường `(namespace, name, field)` và đổi `col.dataset` sang `col.name` trong `starter/lineage.py`. |
+| Một giới hạn còn lại và tình huống ảnh hưởng đến kết quả. | Bộ phát hiện PII bằng regex (`detect_pii` / `find_pii_spans`) chỉ bắt được mẫu có cấu trúc (`EMAIL`, `PHONE`, `NATIONAL_ID`), không nhận diện được tên người (`full_name`) hoặc thông tin nhạy cảm viết tự do không đúng mẫu; nếu thiếu nhãn hợp đồng (`restricted`/`internal`) và projection cố định ở view `serving.orders_agent`, dữ liệu đó có thể bị phân loại nhầm thành `internal` và lộ ra ngoài. |
+| Mức dùng AI theo RULES, công cụ và phần đã dùng nếu có, cùng cách tự kiểm. | Công cụ & mức độ: Dùng AI (Antigravity / Gemini trong T3 Code) để giải thích khái niệm/đặc tả, phác thảo pseudocode và chẩn đoán lỗi phép kiểm (tự viết và tự chỉnh sửa mã nguồn). Phần đã dùng: CP1 (quality.sql, quality.py), CP3 (gỡ lỗi contract_ci.py), CP4 (pseudocode lineage.py và gỡ lỗi ColumnRef). Tự kiểm: chạy `python run.py check CP1`–`CP5`, `python run.py test` (88 đạt, 26 bỏ qua), `python run.py all`, `python evaluate.py` (85/85 điểm công khai), `python run.py submit-check` và `python -m labkit`.

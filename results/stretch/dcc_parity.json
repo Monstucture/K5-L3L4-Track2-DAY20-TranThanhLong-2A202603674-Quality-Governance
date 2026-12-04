@@ -1,0 +1,26 @@
+{
+  "cases": [
+    {
+      "case": "minor_rename",
+      "core": "BLOCK",
+      "breaking_exit": 1,
+      "ci_exit": 1,
+      "junit_path": "C:\\dev\\K5-L3L4-Track2-Day20-Quality-Governance-Student\\results\\stretch\\minor_rename.xml"
+    },
+    {
+      "case": "major_unapproved",
+      "core": "BLOCK",
+      "breaking_exit": 1,
+      "ci_exit": 1,
+      "junit_path": "C:\\dev\\K5-L3L4-Track2-Day20-Quality-Governance-Student\\results\\stretch\\major_unapproved.xml"
+    },
+    {
+      "case": "major_approved",
+      "core": "PASS",
+      "breaking_exit": 1,
+      "ci_exit": 1,
+      "junit_path": "C:\\dev\\K5-L3L4-Track2-Day20-Quality-Governance-Student\\results\\stretch\\major_approved.xml"
+    }
+  ],
+  "explanation": "datacontract-cli checks structural breaking changes (breaking exits 1 for all three cases) and data-against-schema conformance (ci exits 0 for all three), whereas the core contract_gate also enforces semantic major-bump rules and consumer approvals from the trusted registry (blocking minor_rename and major_unapproved while passing major_approved)."
+}

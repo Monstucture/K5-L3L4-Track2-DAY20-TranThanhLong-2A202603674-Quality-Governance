@@ -1,0 +1,21 @@
+<?xml version="1.0" ?>
+<testsuite id="e0da4b62-ff1d-4aa6-a2f9-7e503d4f7503" name="Data Contract" tests="1" errors="0" failures="1" skipped="0" timestamp="2026-12-04T12:59:36.187602" time="0.005025">
+  <properties/>
+  <testcase classname="general" name="Check that data contract YAML is valid">
+    <failure message="data.servers: {'lab': {'type': 'duckdb', 'path': 'C:\\Users\\monst\\AppData\\Local\\Temp\\tmp6cebh49l\\orders.duckdb'}} is not of type 'array'" type="General">Name: Check that data contract YAML is valid
+Engine: datacontract-cli
+Implementation:
+None
+
+Result: failed
+Reason: data.servers: {'lab': {'type': 'duckdb', 'path': 'C:\\Users\\monst\\AppData\\Local\\Temp\\tmp6cebh49l\\orders.duckdb'}} is not of type 'array'
+Diagnostics:
+null
+...
+</failure>
+  </testcase>
+  <system-out>2026-12-04 12:59:36.187602+00:00 INFO: Testing data contract
+2026-12-04 12:59:36.188600+00:00 INFO: Data Contract CLI 1.2.12 running as CLI locally
+2026-12-04 12:59:36.192627+00:00 ERROR: Run operation failed: [lint] Check that data contract YAML is valid - None - ResultEnum.failed - data.servers: {'lab': {'type': 'duckdb', 'path': 'C:\\Users\\monst\\AppData\\Local\\Temp\\tmp6cebh49l\\orders.duckdb'}} is not of type 'array' - datacontract-cli
+</system-out>
+</testsuite>
